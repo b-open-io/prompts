@@ -8,6 +8,24 @@ manifests share the same release version.
 
 No unreleased changes.
 
+## [1.1.182] - 2026-12-03
+
+Core 1.1.182, brand-rep 0.1.12. bopen.ai accepts up to 20 images per item,
+so the carousel guidance drops the 4-image cap (OPL-6959).
+
+### Changed
+
+- `brand-rep:schedule-social-post` 1.0.2: `SKILL.md`,
+  `references/x-carousel.md`, and `references/bopen-social-api.md` say
+  bopen.ai accepts up to 20 images per item (`media_count` above 20) and that
+  every image on one item must share one pixel size (`media_dimensions`). The
+  reference says 1024×2048 is the proven size for 2–3 slices, not required,
+  and that 4 or more slices need a preview first. The preview section says the
+  review page renders any 2 or more images as one swipe strip.
+- `social-media-manager` (Alex) 1.0.9 carries the 20-image limit and the
+  swipe-strip preview. The Codex adapter is regenerated.
+- README: the Alex note says bopen.ai accepts up to 20 images per item.
+
 ## [1.1.181] - 2026-11-25
 
 Core 1.1.181, brand-rep 0.1.11. The X carousel guidance now matches how X

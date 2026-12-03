@@ -325,10 +325,10 @@
     {
       "source_name": "social-media-manager",
       "source_path": "modules/brand-rep/agents/social-media-manager.md",
-      "source_version": "1.0.8",
-      "source_hash": "sha256:6936cf8692232895ec821d08ccbf51a59bc19013b32fcf1814cf37b3e48f0663",
+      "source_version": "1.0.9",
+      "source_hash": "sha256:ec3602de595ba490795485a5e98fc5edf5f60f2a38a54daa171f3d6c99a90b59",
       "generated_file": "bopen-social-media-manager.toml",
-      "generated_hash": "sha256:a8baf6fe033e77f8da147baa07a617046daf4b8cdce730b9939a0dd89daf9412",
+      "generated_hash": "sha256:6eaa26c72e6d6764241371f60f91c52479d1664467619c6b43b2b8454ce0cdc0",
       "agent_name": "bopen_social_media_manager",
       "curated": false,
       "default_install": false
