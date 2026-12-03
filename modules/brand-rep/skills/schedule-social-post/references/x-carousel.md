@@ -26,15 +26,18 @@ right turns that strip into a continuous panorama.
 Reference: three 1024×2048 photos uploaded left to right,
 https://x.com/DennisAdriaans/status/2093068486209597599
 
+1024×2048 is the proven size, not a required one. Other sizes, such as
+1080×1350 (4:5), also upload; the rule bopen.ai enforces is that every slice
+on one item shares one pixel size.
+
 Some clients, mainly web, may crop an image taller than 4:5. Check how the
 first slice reads cropped before you rely on the full 1:2 height.
 
 ## bopen.ai limit
 
-X allows up to 20 images per post. bopen.ai currently rejects more than 4 per
-item (`media_count`), and its composer stops at 4. Plan carousels of 2–4
-slices through bopen.ai until that cap is raised. Do not tell the user a
-5–20 slice post can go through bopen.ai.
+bopen.ai accepts up to 20 images per item, matching X. More than 20 is
+rejected (`media_count`). Every image on one item must share one pixel size
+(`media_dimensions`).
 
 ## X Ads carousels are a different product
 
@@ -69,12 +72,11 @@ same order. Order in the array is the order X shows.
 
 ## What the bopen.ai preview shows
 
-The review page and its **Post preview** dialog render 2–4 portrait images
-with identical dimensions as a side-by-side pair (2) or a swipe strip (3–4).
-Landscape or mixed sets still render as the older grid layout in that
-preview, which no longer matches X. Treat a grid in the preview as a sign the
-export is wrong (one slice differs in size or is landscape), not as how X will
-show the post. Fix the export, re-upload, and update the post.
+The review page and its **Post preview** dialog render any item with 2 or
+more images as one horizontal swipe strip, as X does. Mixed sizes never reach
+the preview because the API rejects them (`media_dimensions`). Check that the
+strip reads as one scene from left to right; if a cut lands wrong or the order
+is off, fix the export, re-upload, and update the post.
 
 ## Story telling with the strip
 

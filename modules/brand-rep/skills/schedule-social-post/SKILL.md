@@ -1,6 +1,6 @@
 ---
 name: schedule-social-post
-version: 1.0.1
+version: 1.0.2
 description: >-
   This skill should be used when the user asks to "schedule a post", "queue this
   on X", "draft a thread for bopen", "put this on the social calendar", "preview
@@ -74,15 +74,15 @@ Images are optional. When the post wants visuals, brief Lisa
 API enforces:
 
 - PNG, JPEG, GIF, or WebP; at most 10 MB per file.
-- At most 4 images per item on bopen.ai (`media_count`). X itself allows up
-  to 20 per post since 2026-11-12; bopen.ai has not raised its cap yet.
+- At most 20 images per item (`media_count`), the same as X's limit for an
+  organic post.
 - All images on one item must share identical pixel dimensions
   (`media_dimensions` error otherwise). This is also what makes the split
   carousel work.
 
 For a carousel, follow `references/x-carousel.md`: one master scene cut into
-equal 1024×2048 slices, uploaded left to right. Two or three slices are
-proven; preview anything longer before committing.
+equal slices of one size, uploaded left to right. 1024×2048 is proven for two
+or three slices; preview four or more before committing.
 
 ### 4. Log in once
 
@@ -136,9 +136,8 @@ tell the user to reconnect X on bopen.ai before you plan against it.
 
 The review page renders the thread as X will show it: avatar, handle,
 connector line, media, embedded quotes, and the **Post preview** dialog.
-Portrait images with matching dimensions render as a side-by-side pair or a
-swipe strip. X now shows every post with 2 or more images as a swipe strip;
-the preview's grid for landscape or mixed sets is out of date. Give the user
+Any item with 2 or more images renders as one horizontal swipe strip, the way
+X shows it. Give the user
 the URL in every harness; in a harness with a browser tool, open it for them.
 The URL is unguessable and private to the token; treat it like a secret.
 
