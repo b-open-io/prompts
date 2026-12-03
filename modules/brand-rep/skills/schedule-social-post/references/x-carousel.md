@@ -73,8 +73,9 @@ same order. Order in the array is the order X shows.
 ## What the bopen.ai preview shows
 
 The review page and its **Post preview** dialog render any item with 2 or
-more images as one horizontal swipe strip, as X does. Mixed sizes never reach
-the preview because the API rejects them (`media_dimensions`). Check that the
+more images as one horizontal swipe strip, as X does. The dialog can show
+unsaved editor state, so mixed sizes may appear there; saving an item with
+mixed dimensions returns `media_dimensions`. Check that the
 strip reads as one scene from left to right; if a cut lands wrong or the order
 is off, fix the export, re-upload, and update the post.
 

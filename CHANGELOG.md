@@ -19,11 +19,9 @@ so the carousel guidance drops the 4-image cap (OPL-6959).
   `references/x-carousel.md`, and `references/bopen-social-api.md` say
   bopen.ai accepts up to 20 images per item (`media_count` above 20) and that
   every image on one item must share one pixel size (`media_dimensions`). The
-  reference no longer says to plan 2–4 slices. The preview section says the
-  review page renders any 2 or more images as one swipe strip; the note about
-  a grid for landscape or mixed sets is gone. 1024×2048 stays the proven size
-  for 2–3 slices and is marked as not required; 4 or more slices still need a
-  preview first.
+  reference says 1024×2048 is the proven size for 2–3 slices, not required,
+  and that 4 or more slices need a preview first. The preview section says the
+  review page renders any 2 or more images as one swipe strip.
 - `social-media-manager` (Alex) 1.0.9 carries the 20-image limit and the
   swipe-strip preview. The Codex adapter is regenerated.
 - README: the Alex note says bopen.ai accepts up to 20 images per item.
