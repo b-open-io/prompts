@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[2]
 WRAPPER = ROOT / "modules/orchestra/skills/coordinator/scripts/run-opencode-review.sh"
 DETECTOR = ROOT / "modules/orchestra/skills/visual-coordinator/scripts/detect-harness.sh"
 
+# Real `opencode debug` calls now routinely take ~180-260s on GitHub-hosted
+# runners (CI 2026-12-03), so a 180s cap flakes at the boundary.
+OPENCODE_SUBPROCESS_TIMEOUT = 300
+
 READ_ONLY_RULES = [
     {"permission": "*", "action": "allow", "pattern": "*"},
     {"permission": "*", "action": "deny", "pattern": "*"},
@@ -305,10 +309,10 @@ class RealOpenCodeTests(unittest.TestCase):
 
     def check(self) -> subprocess.CompletedProcess[str]:
         return subprocess.run(["bash", str(WRAPPER), "--check", "--dir", str(self.worktree), "--model", "openai/gpt-6-sol"],
-                              env=self.env, capture_output=True, text=True, timeout=180)
+                              env=self.env, capture_output=True, text=True, timeout=OPENCODE_SUBPROCESS_TIMEOUT)
 
     def raw_agent(self, name: str) -> dict:
-        out = subprocess.run(["opencode", "debug", "agent", name], cwd=self.worktree, env=self.env, capture_output=True, text=True, timeout=180)
+        out = subprocess.run(["opencode", "debug", "agent", name], cwd=self.worktree, env=self.env, capture_output=True, text=True, timeout=OPENCODE_SUBPROCESS_TIMEOUT)
         return json.loads(out.stdout[out.stdout.find("{"):])
 
     def test_t1_worktree_config_cannot_grant_write(self) -> None:
