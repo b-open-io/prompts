@@ -6,7 +6,7 @@ apply the Coordinator disclosure rule before first use.
 
 Grok is a usage-credit-pressure fallback, not the normal coding lane. Use it
 only when that pressure is explicit, pin `grok-4.7`, and never dispatch Grok
-4.6. Otherwise use the preferred `claude-opus-5-5` coding worker through the
+4.6. Otherwise use the preferred `claude-opus-5-6` coding worker through the
 Claude Code CLI. The wrapper
 enforces this for any casing of the id, and for a custom id whose
 `config.toml` entry (parsed as real TOML, either quote style) is served by xAI
@@ -38,7 +38,7 @@ log.
 
 Capture the complete preflight output, then pin `BOPEN_WORKER_MODEL` to an
 exact listed id; never ride a changing CLI default. Its default,
-`claude-opus-5-5`, runs on this lane only through a quoted custom Grok model
+`claude-opus-5-6`, runs on this lane only through a quoted custom Grok model
 entry; when none is listed, dispatch it through the Claude Code CLI instead.
 Reviews use a quoted `gpt-6.1-sol` entry at `--effort xhigh`. Use `grok-4.7` only under
 usage-credit pressure and only through the wrapper below; any other Grok id is

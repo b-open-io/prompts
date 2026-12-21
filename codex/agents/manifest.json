@@ -28,10 +28,10 @@
     {
       "source_name": "agent-builder",
       "source_path": "modules/orchestra/agents/agent-builder.md",
-      "source_version": "1.7.21",
-      "source_hash": "sha256:1a19d6704ec1bd0418ba81469dbc84b16c4cf3ddff3614c4b3fa0275b981a2ee",
+      "source_version": "1.7.22",
+      "source_hash": "sha256:976f9d0351ebac2f91ef7fbf6a1281a230e8d770b9529b95b244d117e3ceb15b",
       "generated_file": "bopen-agent-builder.toml",
-      "generated_hash": "sha256:0a8a735ba4372d4a50c3e335e36362cce04d9c40db0a03dc53c3eecae54006bc",
+      "generated_hash": "sha256:ed949a7482886869ebfb6479e94142707c5fe0607269de3235570600fe95fb46",
       "agent_name": "bopen_agent_builder",
       "curated": true,
       "default_install": true

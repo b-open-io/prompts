@@ -36,7 +36,7 @@
     "grok: Grok 4.6 @ a81d84005f35"
   ],
   "modules/orchestra/skills/advisor/SKILL.md": [
-    "claude-prose: Fable 5.1 @ f6649b19e3cd"
+    "claude-prose: Fable 5.1 @ c8d45c659946"
   ],
   "modules/orchestra/skills/advisor/references/channels/codex-cli.md": [
     "gpt: gpt-6-sol @ 2f8df382a1bc",
@@ -66,7 +66,7 @@
     "gpt: gpt-5.6 @ 3bc8f56b53ea"
   ],
   "modules/orchestra/skills/coordinator/references/workers/opencode.md": [
-    "gpt: gpt-5.6 @ b1e5ee2f83ae",
+    "gpt: gpt-5.6 @ fd61a2ca8a5d",
     "gpt: gpt-6-sol @ db1b56eb1fe0"
   ],
   "modules/orchestra/skills/coordinator/scripts/model-policy.sh": [
@@ -134,7 +134,7 @@
     "grok: grok-4.6 @ a16579e055b5"
   ],
   "modules/orchestra/skills/wave-coordinator/SKILL.md": [
-    "grok: Grok 4.6 @ 431e4ffead8a"
+    "grok: Grok 4.6 @ 6d6eda7e213e"
   ],
   "modules/research/skills/x-research/SKILL.md": [
     "grok: Grok 4.6 @ 04d0d2cac2dd",

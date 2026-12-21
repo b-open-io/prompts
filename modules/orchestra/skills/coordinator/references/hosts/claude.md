@@ -8,7 +8,7 @@ Prefer plugin-qualified Claude agents for specialist work that needs the
 session's tools, browser, MCP servers, or plugin context. Pass the specific
 subagent type from the installed roster. Use a generic agent only when no
 specialist fits. This applies to specialist judgment, not routine bounded
-implementation, which follows Coordinator's preferred `claude-opus-5-5` worker
+implementation, which follows Coordinator's preferred `claude-opus-5-6` worker
 default: dispatch it as a native subagent with that model. Independent code
 review uses `gpt-6.1-sol` at `xhigh` through the Codex CLI.
 

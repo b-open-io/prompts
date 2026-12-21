@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASELINE = "scripts/model-drift-baseline.json"
 
 # The Coordinator tier map (modules/orchestra/skills/coordinator/SKILL.md). Change it here first.
-CURRENT_CLAUDE = ("claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5")
+CURRENT_CLAUDE = ("claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5")
 
 
 def family_version(model_id: str) -> tuple[str, str]:

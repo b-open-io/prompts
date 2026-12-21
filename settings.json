@@ -7,7 +7,7 @@
       "source": "env",
       "key": "BOPEN_WORKER_MODEL",
       "type": "string",
-      "default": "claude-opus-5-5",
+      "default": "claude-opus-5-6",
       "tier": "model",
       "label": "Worker model",
       "description": "Default implementation worker selected by coordinator.",

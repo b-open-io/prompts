@@ -4,7 +4,7 @@ Read this only when Codex is the current main session.
 
 Prefer installed bopen specialist agents, then built-in worker or explorer
 roles, for evidence, investigation, review, testing, and tool-bound judgment.
-That preference does not override Coordinator's preferred `claude-opus-5-5`
+That preference does not override Coordinator's preferred `claude-opus-5-6`
 worker default for routine implementation (dispatched through the Claude Code
 CLI) or its `gpt-6.1-sol` `xhigh` code-review default. Never
 claim a named persona ran unless that adapter was actually spawned. Keep

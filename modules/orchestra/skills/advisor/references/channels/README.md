@@ -12,7 +12,7 @@ Choose one channel and load only its guide:
 - [opencode.md](opencode.md) — a read-only OpenCode subagent consult
 
 Recommend `claude-fable-5-2` for strong general-purpose advice;
-`claude-opus-5-5` is the approved cheaper Claude alternative. Honor explicit
+`claude-opus-5-6` is the approved cheaper Claude alternative. Honor explicit
 preferences for another model or channel. Use a repo-aware channel when the
 advisor must inspect files. If several channels are viable and the user has not
 expressed a preference, choose the Fable 5.2 path.

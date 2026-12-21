@@ -23,8 +23,8 @@ This repository provides:
   packs, opening advertised skill interfaces, and building runtime-specific
   setup plans without silently installing anything
 - **Orchestration patterns** that plan and advise on Claude Fable 5.2, wrap
-  Claude Opus 5.5 implementation workers in visible native controllers, step
-  down to Sonnet 5.5 or Haiku 5.5 for well-scoped or light units, review on
+  Claude Opus 5.6 implementation workers in visible native controllers, step
+  down to Sonnet 5.6 or Haiku 5.5 for well-scoped or light units, review on
   GPT-6.1 Sol at xhigh, and let humans edit the plan on an AI Elements
   workflow canvas before execution
 - **Slash commands** for common workflows, including native OpenCode command registration
@@ -294,7 +294,7 @@ any request. The persona scan uses the same selector.
 | `html-to-pdf` | Design print-ready collateral and render it through a Playwright PDF pipeline |
 | `humanize` | Preserve facts and house style while removing clustered AI-writing patterns, Mannered prose (metaphor-for-statement substitutions), unsupported significance, vague attribution, promotional drift, canned change summaries, and template-like sales copy; never write fail-closed / fail-open slang (say reject, deny, stop, allow, or continue); outbound drafts use attributed examples and supplied account facts without inventing commercial claims |
 | `persona` | Capture writing style profiles and social intelligence |
-| `promo-video-pipeline` | Produce motion-graphics promos and showreels from a reusable motion-reel brief and the user's subject: approved flare keyframes, a headless Opus 5.5 edit through Higgsfield behind a shipped `hf-api` wrapper and a spend and tamper gate that prices each model at its worst case (per second only for a single-shot top-level `duration`, the ceiling for multi-shot requests), reserves spend before each call, reads request bodies only from real files inside the working directory, and snapshots the wrapper, prices, and budget, run inside the Claude Code OS sandbox with no network, Suno scoring, -14 LUFS loudness, and QuickTime/Discord-safe H.264 exports |
+| `promo-video-pipeline` | Produce motion-graphics promos and showreels from a reusable motion-reel brief and the user's subject: approved flare keyframes, a headless Opus 5.6 edit through Higgsfield behind a shipped `hf-api` wrapper and a spend and tamper gate that prices each model at its worst case (per second only for a single-shot top-level `duration`, the ceiling for multi-shot requests), reserves spend before each call, reads request bodies only from real files inside the working directory, and snapshots the wrapper, prices, and budget, run inside the Claude Code OS sandbox with no network, Suno scoring, -14 LUFS loudness, and QuickTime/Discord-safe H.264 exports |
 | `ui-audio-theme` | Audit and wire existing products, then generate, visually edit, reassign, and audition cohesive app, game HUD, and TV navigation sound themes — via ElevenLabs samples or a synthesized cuelume web micro-interaction path, guided by a production-agnostic interaction taxonomy |
 | `visual-proposal` | Present an unbuilt design, RFC, roadmap, or options space as a grounded, diagram-led HTML proposal. For real decisions it runs named roster-agent advocates → cross-examination → a judging bench → the CEO's final call. When `AI_GATEWAY_API_KEY` is set, a lens may also take an optional jev `score`/`choice` (attribution “scored by jev” alongside any roster judge). It names specifications, humanizes every voice, and uses a uniform BitPlan reading layout without an embedded proposals menu. Decision trees connect dependent choices; questionnaires include Unsure, consequences, and a copyable response that works with scripts off. Settled plans end with an implementation brief and done conditions. Plans can stay local, use an Artifact, or publish through the external BitPlan provider with explicit wallet approval. |
 | `visual-wayfinder` | Turn one active Wayfinder decision into a build-free visual workbench with structured controls and consequence previews |
@@ -811,7 +811,7 @@ bun run scripts/benchmark.tsx --model "${BENCHMARK_MODEL_ID:?set BENCHMARK_MODEL
 
 # Explicit effort (or BENCHMARK_EFFORT); without it the run uses the model's
 # tier default: Haiku low, Sonnet medium, everything else high
-bun run scripts/benchmark.tsx --model claude-opus-5-5 --effort high
+bun run scripts/benchmark.tsx --model claude-opus-5-6 --effort high
 ```
 
 Every `claude -p` call the benchmark makes, judge fallback included, passes
@@ -912,8 +912,8 @@ divide responsibilities:
   worker guide. Non-trivial writes use isolated worktrees, all makers stop at
   a barrier before an independent read-only review, and review plus tests share
   one corrective pass. The main runs the final checks and owns git. The tier
-  map: `claude-fable-5-2` (high) plans and advises, `claude-opus-5-5` (high)
-  is the default implementation worker, `claude-sonnet-5-5` (medium) and
+  map: `claude-fable-5-2` (high) plans and advises, `claude-opus-5-6` (high)
+  is the default implementation worker, `claude-sonnet-5-6` (medium) and
   `claude-haiku-5-5` (low) are explicit step-downs for well-scoped and light
   units, and independent code review uses `gpt-6.1-sol` or `gpt-6-astra` at
   `xhigh`, never default reasoning (`gpt-6-sol` stays accepted where a lane
@@ -930,7 +930,7 @@ divide responsibilities:
 - `advisor` packages a narrow, read-only consult and defaults to
   `claude-fable-5-2` at high effort. From a Codex main it can use the Claude
   CLI in read-only mode; `BOPEN_ADVISOR_MODEL` may name only an approved Claude
-  advisor model (`claude-fable-5-2` or the cheaper `claude-opus-5-5`), and any
+  advisor model (`claude-fable-5-2` or the cheaper `claude-opus-5-6`), and any
   other ID, older Fable IDs included, is rejected. Claude CLI `--safe-mode` appends
   `~/.claude/communication.md` into the system prompt. Missing file is a fail.
   The skill loads only the selected channel guide and records the provider,

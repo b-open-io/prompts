@@ -1,11 +1,11 @@
 ---
 name: promo-video-pipeline
-version: 0.0.10
+version: 0.0.11
 description: >-
   Use this when making a motion-graphics promo or showreel, a short social cut or a
   longer commercial cut, from the user's prompt plus optional music. Covers
   gpt-image-2.6-flare inspiration keyframes, an approval gate before video spend, a
-  budget-capped headless Claude Opus 5.5 edit through the Higgsfield REST API, Suno
+  budget-capped headless Claude Opus 5.6 edit through the Higgsfield REST API, Suno
   scoring, beat alignment, -14 LUFS loudness, and H.264 exports that play cleanly in
   QuickTime and Discord.
 ---
@@ -15,7 +15,7 @@ description: >-
 Produce a motion-graphics promo from the user's prompt. Two roles split the work:
 
 - **The image/video owner** prepares inputs, gates spend, and finishes the audio and exports. The owner never designs the video directly.
-- **The coding model** (Claude Opus 5.5, headless) designs and edits the video, generating clips through the Higgsfield REST API.
+- **The coding model** (Claude Opus 5.6, headless) designs and edits the video, generating clips through the Higgsfield REST API.
 
 ## When
 
@@ -28,7 +28,7 @@ Not for: a single generated clip (use `gemskills:generate-video`), a single imag
 ## Requirements
 
 - The `gemskills` plugin (`b-open-io/gemskills`) for keyframes. This skill does not duplicate its generation logic.
-- Claude Code CLI 2.1.219 or newer (for `sandbox.network.strictAllowlist`) with access to Claude Opus 5.5.
+- Claude Code CLI 2.1.219 or newer (for `sandbox.network.strictAllowlist`) with access to Claude Opus 5.6.
 - The Claude Code OS sandbox: Seatbelt on macOS (built in), or `bubblewrap` and `socat` on Linux. The launcher refuses to start without it.
 - Higgsfield API credentials (key ID and secret).
 - ffmpeg 5.1 or newer (`-fps_mode` replaced the deprecated `-vsync`), ffprobe, `curl`, `jq`, and one way to start a process in its own session: `setsid` (util-linux), or else `perl` or `python3` (both ship with macOS, which has no `setsid`).
@@ -81,7 +81,7 @@ No approval, no Step 2.
 
 ### 2. Headless Opus run
 
-Run Claude Opus 5.5 headless on the machine that has `hf-api`.
+Run Claude Opus 5.6 headless on the machine that has `hf-api`.
 
 **Prompt.** Pass the user's prompt verbatim. Only adapt length or purpose if the user asked. For a 15-second motion reel when the user supplies a subject but no fuller creative brief, use this reusable base prompt with their subject filled in:
 
@@ -108,7 +108,7 @@ Keep the subject specific to the current request; never bake an example brand, w
 - ffmpeg and ffprobe stay on the allowlist only because they run inside the sandbox: a crafted command line cannot reach the network (`-method POST`, remote URLs) or the state directory, however it quotes paths.
 - Two separate caps. `HF_BUDGET_USD` (written to `~/.hf-api/budget`) caps Higgsfield spend: `hf-api` refuses past it and the gate kills the run if the ledger goes over it. `--max-budget-usd` caps only model spend.
 
-**Gate (hard precondition).** No spend-capable step runs until the gate is up and verified; any failed check stops the run. The gate (`scripts/gate-logger.sh`) runs detached in its own session (`setsid`, or `perl` or `python3` calling `setsid()` where `setsid` is missing) so it outlives the shell that started it. It writes `ready` once its preconditions hold, writes `armed` only after the run's `system`/`init` event shows `claude-opus-5-5` with 0 MCP servers and 0 skills, and trips on any `system` fallback event (such as `model_refusal_fallback`) or any assistant message whose `model` is not `claude-opus-5-5`. And `hf-api generate` refuses without `armed`. Every ledger entry goes to `gate.log`. It removes `armed`, writes the reason to `tripped`, and kills the run's process group on any of these: a tool call before the init check, a changed `hf-api` binary, a rewritten or malformed ledger, Higgsfield spend over `HF_BUDGET_USD`, or a tool call that names the key, ledger, wrapper, gate directory, or a `higgsfield.ai` host. Protected names match only as whole path tokens, so a key file named `key` stops `cat key` but not `ls keyframes/`, and they are matched again with shell quotes and backslashes removed, so `k''ey` or `higgs""field.ai` also trips. It also trips when `prices.json`, `budget`, or its own snapshot changes. The tripwire is a backstop; the OS sandbox is the boundary. The gate also stops the run whenever it exits any other way than a clean end of the run: an unexpected command failure (it runs under `set -e`) or an INT, TERM, or HUP signal. Before the gate starts, the launcher installs the shipped wrapper, checks that the installed copy has the shipped sha256, checks `hf-api capabilities` against the contract above, and requires `hf-api generate --probe` to refuse (exit 4) while no gate is armed. The gate repeats the sha256 check itself, so a wrapper swapped in after install is also refused. The launcher's own exit and signal traps kill the run and the gate.
+**Gate (hard precondition).** No spend-capable step runs until the gate is up and verified; any failed check stops the run. The gate (`scripts/gate-logger.sh`) runs detached in its own session (`setsid`, or `perl` or `python3` calling `setsid()` where `setsid` is missing) so it outlives the shell that started it. It writes `ready` once its preconditions hold, writes `armed` only after the run's `system`/`init` event shows `claude-opus-5-6` with 0 MCP servers and 0 skills, and trips on any `system` fallback event (such as `model_refusal_fallback`) or any assistant message whose `model` is not `claude-opus-5-6`. And `hf-api generate` refuses without `armed`. Every ledger entry goes to `gate.log`. It removes `armed`, writes the reason to `tripped`, and kills the run's process group on any of these: a tool call before the init check, a changed `hf-api` binary, a rewritten or malformed ledger, Higgsfield spend over `HF_BUDGET_USD`, or a tool call that names the key, ledger, wrapper, gate directory, or a `higgsfield.ai` host. Protected names match only as whole path tokens, so a key file named `key` stops `cat key` but not `ls keyframes/`, and they are matched again with shell quotes and backslashes removed, so `k''ey` or `higgs""field.ai` also trips. It also trips when `prices.json`, `budget`, or its own snapshot changes. The tripwire is a backstop; the OS sandbox is the boundary. The gate also stops the run whenever it exits any other way than a clean end of the run: an unexpected command failure (it runs under `set -e`) or an INT, TERM, or HUP signal. Before the gate starts, the launcher installs the shipped wrapper, checks that the installed copy has the shipped sha256, checks `hf-api capabilities` against the contract above, and requires `hf-api generate --probe` to refuse (exit 4) while no gate is armed. The gate repeats the sha256 check itself, so a wrapper swapped in after install is also refused. The launcher's own exit and signal traps kill the run and the gate.
 
 **Key isolation.** The sandbox keeps the key away from the model's Bash commands and the deny rules keep it away from its file tools, but the key is still a file the agent's OS user can read. Full protection needs the key outside that user: run `hf-api` as a separate OS user that owns `~/.hf-api` (the model's user reaches it only through a fixed `sudo -u` rule), or keep the secret in the OS keychain. The launcher refuses to start when it can see the key is exposed: the key is not a regular file owned by you with mode 600 or 400, the state directory is not mode 700, the state directory sits inside the working directory, the working directory holds `.claude` settings, or the generated run settings lack any of the sandbox and deny rules above.
 
@@ -210,7 +210,7 @@ trap 'exit 143' TERM HUP
 
 "${DETACH[@]}" nohup "$GATE_BIN" --dir "$HF_GATE_DIR" --hf-api "$HF_BIN" \
   --ledger "$HF_STATE/ledger.jsonl" --key "$HF_STATE/key" \
-  --budget "$HF_BUDGET_USD" --stream "$PWD/run.jsonl" --model claude-opus-5-5 \
+  --budget "$HF_BUDGET_USD" --stream "$PWD/run.jsonl" --model claude-opus-5-6 \
   > gate.out 2>&1 < /dev/null &
 for _ in $(seq 50); do [[ -s $HF_GATE_DIR/ready ]] && break; sleep 0.2; done
 GATE_PID=$(cat "$HF_GATE_DIR/ready" 2>/dev/null) && kill -0 "$GATE_PID" 2>/dev/null \
@@ -218,7 +218,7 @@ GATE_PID=$(cat "$HF_GATE_DIR/ready" 2>/dev/null) && kill -0 "$GATE_PID" 2>/dev/n
 
 SID=$(uuidgen)
 "${DETACH[@]}" claude -p "$(cat user-prompt.txt)" \
-  --model claude-opus-5-5 \
+  --model claude-opus-5-6 \
   --session-id "$SID" \
   --strict-mcp-config --mcp-config '{"mcpServers":{}}' \
   --disable-slash-commands \
@@ -242,7 +242,7 @@ jq -c 'select(.type=="system" and .subtype=="init")
   | {model, mcp: (.mcp_servers | length), skills: ((.skills // []) | length)}' run.jsonl
 ```
 
-Adjust `--allowedTools` to what the edit needs, but keep every added command sandboxed: never add to `excludedCommands`, and never allow `Bash(*)`. `claude-opus-5-5` is the Claude Opus 5.5 model ID.
+Adjust `--allowedTools` to what the edit needs, but keep every added command sandboxed: never add to `excludedCommands`, and never allow `Bash(*)`. `claude-opus-5-6` is the Claude Opus 5.6 model ID.
 
 **Pricing.** Kling 3.0 Pro image-to-video runs about $0.15–0.19 per 3 s clip and $0.25–0.31 per 5 s clip. Treat these as a guide and use `hf-api estimate` for the real number.
 
