@@ -95,7 +95,7 @@ const laneLabels: Record<string, string> = {
   opencode: "OpenCode",
 };
 const fallbackModels: Record<string, string[]> = {
-  claude: ["claude-opus-5-5", "claude-fable-5-2", "claude-sonnet-5-5", "claude-haiku-5-5", "opus", "sonnet", "haiku", "inherit"],
+  claude: ["claude-opus-5-6", "claude-fable-5-2", "claude-sonnet-5-6", "claude-haiku-5-5", "opus", "sonnet", "haiku", "inherit"],
   codex: ["gpt-6.1-sol"],
   grok: ["grok-4.7"],
   opencode: [],
@@ -254,9 +254,9 @@ export const groupModels = (lane: DetectedLane): [string, string[]][] => [...lan
 /** The planner and advisor: coordinates, never builds. */
 export const FABLE = "claude-fable-5-2";
 /** The coding worker. */
-export const OPUS = "claude-opus-5-5";
+export const OPUS = "claude-opus-5-6";
 /** Explicit step-downs for well-scoped and very light units; never chosen by default. */
-export const SONNET = "claude-sonnet-5-5";
+export const SONNET = "claude-sonnet-5-6";
 export const HAIKU = "claude-haiku-5-5";
 /** The code reviewer, always at xhigh. */
 export const SOL = "gpt-6.1-sol";
@@ -316,7 +316,7 @@ const runsSolCurrent = runsModel(SOL);
 export const runsSol = runsAny(SOL, SOL_LEGACY);
 export const runsOpus = runsModel(OPUS);
 export const runsFable = runsModel(FABLE);
-/** A coding worker: Opus 5.5 by default, or an explicitly chosen Sonnet 5.5 or Haiku 5.5 step-down. */
+/** A coding worker: Opus 5.6 by default, or an explicitly chosen Sonnet 5.6 or Haiku 5.5 step-down. */
 const runsBuilder = runsAny(OPUS, SONNET, HAIKU);
 // Out of policy even by explicit choice, main session included: the gpt-5.5 and gpt-5.6 families,
 // grok-4.6 in any form, and every Fable id except claude-fable-5-2 (Fable 5.1 and earlier, and
@@ -326,7 +326,7 @@ const runsBuilder = runsAny(OPUS, SONNET, HAIKU);
 // delimiter after a version (`-mini`, `:free`, `@date`) still names that version.
 const isFable = (model: string) => model.split("/").some((segment) => /^(?:claude-)?fable(?:$|[^a-z0-9])/i.test(segment) && segment.toLowerCase() !== FABLE);
 function isSuperseded(model: string) { return /(?:^|\/)(?:gpt-5\.[56]|grok-4\.6)(?:$|[^a-z0-9])/i.test(model) || isFable(model); }
-// Provider catalogs nest ids (`openrouter/anthropic/claude-sonnet-5.5`), so match any path segment.
+// Provider catalogs nest ids (`openrouter/anthropic/claude-sonnet-5.6`), so match any path segment.
 // Provider-qualified xAI ids (xai/…, openrouter/x-ai/…) are Grok whatever the model name says.
 export const isGrokFamily = (model: string) => /(?:^|\/)(?:grok-|x-?ai\/)/i.test(model);
 const isApprovedGrok = (model: string) => /(?:^|\/)grok-4\.7$/i.test(model);
@@ -386,7 +386,7 @@ const targetFor = (environment: WorkflowEnvironment, preference: Runs[], lanes: 
   return fallback;
 };
 
-/** Lane and model for build and other coding-worker steps: Claude Opus 5.5. */
+/** Lane and model for build and other coding-worker steps: Claude Opus 5.6. */
 export const codingTarget = (environment: WorkflowEnvironment): { lane: WorkflowLane; model: string } =>
   targetFor(environment, [runsOpus], ["claude", "opencode", "grok"], { lane: "claude", model: OPUS });
 
@@ -421,7 +421,7 @@ export const mainNodeId = (workflow: Workflow, environment: WorkflowEnvironment)
 
 /**
  * Default model for a node placed on a lane. Reviewers get GPT-6.1 Sol (the legacy gpt-6-sol only when
- * the lane lists no 6.1); workers get Claude Opus 5.5,
+ * the lane lists no 6.1); workers get Claude Opus 5.6,
  * or grok-4.7 only for a builder pinned to the Grok lane under usage-credit pressure; otherwise the
  * model stays empty so validation fails closed.
  */
@@ -690,8 +690,8 @@ export const validateWorkflow = (workflow: Workflow, environment: WorkflowEnviro
     // Any node that executes a review is a reviewer for model policy, whatever its role.
     const reviewing = node.role === "reviewer" || node.execution === "read-only-review";
     // Only the observed main session keeps its own model. Any other coordinator is a dispatch that
-    // plans on Fable 5.2 or Opus 5.5; a builder or external writer builds on Opus 5.5, or on an
-    // explicitly chosen Sonnet 5.5 or Haiku 5.5 step-down. Fable plans and advises but never builds.
+    // plans on Fable 5.2 or Opus 5.6; a builder or external writer builds on Opus 5.6, or on an
+    // explicitly chosen Sonnet 5.6 or Haiku 5.5 step-down. Fable plans and advises but never builds.
     const checkedWorker = !reviewing && model !== "" && !grokBacked && !isSuperseded(effectiveModel);
     if (node.role === "coordinator" && node.id !== mainId) {
       if (checkedWorker && !runsOpus(environment, node.lane, model) && !runsFable(environment, node.lane, model)) issues.push({ scope: "node", id: node.id, message: `${node.title} uses ${model}, which is not the coding worker; build on ${OPUS}.` });

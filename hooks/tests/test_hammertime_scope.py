@@ -78,8 +78,8 @@ class VerifierRequestTests(unittest.TestCase):
             self.assertNotIn(key, body)
 
     def test_env_override_wins_and_empty_override_falls_back(self):
-        with patch.dict(os.environ, {"HAMMERTIME_VERIFIER_MODEL": "claude-opus-5-5"}, clear=True):
-            self.assertEqual("claude-opus-5-5", hammertime.verifier_request_body("x")["model"])
+        with patch.dict(os.environ, {"HAMMERTIME_VERIFIER_MODEL": "claude-opus-5-6"}, clear=True):
+            self.assertEqual("claude-opus-5-6", hammertime.verifier_request_body("x")["model"])
         with patch.dict(os.environ, {"HAMMERTIME_VERIFIER_MODEL": ""}, clear=True):
             self.assertEqual("claude-haiku-5-5", hammertime.verifier_request_body("x")["model"])
 

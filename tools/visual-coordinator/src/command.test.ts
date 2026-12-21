@@ -67,7 +67,7 @@ describe("visual coordinator command generation", () => {
       writeFileSync(worker, `printf '%s\\n' "$@" > "$HOME/grok.log"\n`);
       const options = { hostHarness: "grok", nativeController: "grok", grokWorker: worker, grokAuth: "api" as const };
       const env = { ...process.env, HOME: home, PATH: `${bin}:${process.env.PATH}` };
-      const lanes: Array<[string, string]> = [["codex", "gpt-6-sol"], ["claude", "claude-opus-5-5"], ["opencode", "anthropic/claude-opus-5-5"], ["grok", "grok-4.7"]];
+      const lanes: Array<[string, string]> = [["codex", "gpt-6-sol"], ["claude", "claude-opus-5-6"], ["opencode", "anthropic/claude-opus-5-6"], ["grok", "grok-4.7"]];
       for (const [lane, model] of lanes) {
         const { command } = generateNodeCommand(node("w", { provider: "external", lane, model, disclosure: "Approved" }), options);
         expect(command, lane).toContain(`"$HOME"/'code/worktrees/{repo}-build'`);
@@ -151,7 +151,7 @@ describe("versioned export contract", () => {
   const environment = parseEnvironment({
     harness: "codex",
     lanes: { codex: "available", grok: "available", claude: "available" },
-    models: { codex: ["gpt-6-sol"], codex_default: "gpt-6-sol", grok: ["grok-4.7"], claude: ["claude-opus-5-5"] },
+    models: { codex: ["gpt-6-sol"], codex_default: "gpt-6-sol", grok: ["grok-4.7"], claude: ["claude-opus-5-6"] },
   });
   const approvedDefault = () => {
     const workflow = defaultWorkflow(environment);
@@ -168,7 +168,7 @@ describe("versioned export contract", () => {
     expect(spec.isolationPolicy).toMatchObject({ worktreeRoot: "~/code/worktrees", baseRef: "origin/dev" });
     expect(spec.nodes.map((node) => node.id)).toEqual(["coordinate", "build", "review"]);
     expect(spec.nodes[0]).toMatchObject({ kind: "process", actor: "main-controller", execution: "native-agent", shell: false, command: null });
-    expect(spec.nodes[1]).toMatchObject({ lane: "claude", model: "claude-opus-5-5", provider: "anthropic", actor: "maker", shell: true });
+    expect(spec.nodes[1]).toMatchObject({ lane: "claude", model: "claude-opus-5-6", provider: "anthropic", actor: "maker", shell: true });
     expect(spec.nodes[2]).toMatchObject({ lane: "codex", model: "gpt-6-sol", effort: "xhigh", actor: "reviewer" });
     expect(spec.edges.find((edge) => edge.kind === "reject")).toMatchObject({ failureOwner: "review", failureCondition: "revise", correctionBudget: "workflow", onExhausted: "return-to-main" });
     expect(spec.gates).toEqual([]);
@@ -236,7 +236,7 @@ describe("versioned export contract", () => {
     const host = (extra: Record<string, unknown>) => parseEnvironment({
       harness: "claude-code",
       lanes: { claude: "available", opencode: "available", codex: "unavailable" },
-      models: { claude: ["inherit"], opencode: ["openrouter/anthropic/claude-opus-5-5", "openrouter/openai/gpt-6-sol"], opencode_effort: ["medium", "high", "xhigh"] },
+      models: { claude: ["inherit"], opencode: ["openrouter/anthropic/claude-opus-5-6", "openrouter/openai/gpt-6-sol"], opencode_effort: ["medium", "high", "xhigh"] },
       ...extra,
     });
     const review = (environment: ReturnType<typeof host>) => {
@@ -258,7 +258,7 @@ describe("versioned export contract", () => {
 
     const offModel = review(verified);
     const reviewer = offModel.nodes.find((entry) => entry.role === "reviewer")!;
-    for (const change of [{ model: "anthropic/claude-opus-5-5" }, { model: "openai/gpt-6x1-sol" }, { model: "openai/gpt-6.1-terra" }, { model: "anthropic/claude-fable-5-2" }, { effort: "high" as const }]) {
+    for (const change of [{ model: "anthropic/claude-opus-5-6" }, { model: "openai/gpt-6x1-sol" }, { model: "openai/gpt-6.1-terra" }, { model: "anthropic/claude-fable-5-2" }, { effort: "high" as const }]) {
       const generated = generateNodeCommand({ ...reviewer, ...change }, { hostHarness: "grok", nativeController: "grok", opencodeReviewer: "/opt/orchestra/coordinator/scripts/run-opencode-review.sh" });
       expect(generated.command).toBeNull();
       expect(generated.reason).toContain("at xhigh");
@@ -277,7 +277,7 @@ describe("versioned export contract", () => {
     const pressured = parseEnvironment({
       harness: "claude-code",
       lanes: { claude: "available", opencode: "available", codex: "unavailable" },
-      models: { claude: ["inherit"], opencode: ["openrouter/anthropic/claude-opus-5-5", "openrouter/openai/gpt-6-sol", "openrouter/xai/grok-4.7"], opencode_effort: ["medium", "high", "xhigh"] },
+      models: { claude: ["inherit"], opencode: ["openrouter/anthropic/claude-opus-5-6", "openrouter/openai/gpt-6-sol", "openrouter/xai/grok-4.7"], opencode_effort: ["medium", "high", "xhigh"] },
       credit_pressure: true,
     });
     const workflow = defaultWorkflow(pressured);
@@ -362,7 +362,7 @@ describe("versioned export contract", () => {
   });
 
   it("keeps the Grok host main native and main-controller when a custom Grok coordinator comes first", () => {
-    const grokHost = parseEnvironment({ grok_model_targets: { "ox-alpha": "anthropic/claude-opus-5-5", "gpt-6-sol": "gpt-6-sol" }, grok_model_providers: { "ox-alpha": "openrouter", "gpt-6-sol": "openai" }, harness: "grok", lanes: { grok: "available" }, models: { grok: ["grok-4.7", "ox-alpha"], grok_default: "grok-4.7" }, grok_worker: "/opt/orchestra/skills/coordinator/scripts/run-grok-worker.sh", grok_auth: "grok.com", credit_pressure: true });
+    const grokHost = parseEnvironment({ grok_model_targets: { "ox-alpha": "anthropic/claude-opus-5-6", "gpt-6-sol": "gpt-6-sol" }, grok_model_providers: { "ox-alpha": "openrouter", "gpt-6-sol": "openai" }, harness: "grok", lanes: { grok: "available" }, models: { grok: ["grok-4.7", "ox-alpha"], grok_default: "grok-4.7" }, grok_worker: "/opt/orchestra/skills/coordinator/scripts/run-grok-worker.sh", grok_auth: "grok.com", credit_pressure: true });
     const workflow = defaultWorkflow(grokHost);
     const main = workflow.nodes[0];
     workflow.nodes = [{ ...main, id: "custom", title: "Custom", model: "ox-alpha", disclosure: "Approved Grok CLI conversion" }, main];
@@ -405,7 +405,7 @@ describe("versioned export contract", () => {
 
     const unpressured = detected();
     expect(validateWorkflow(edited(unpressured), unpressured).map((issue) => issue.message)).toContain(
-      "Coordinate uses Grok without usage-credit pressure; route it to claude-opus-5-5.",
+      "Coordinate uses Grok without usage-credit pressure; route it to claude-opus-5-6.",
     );
     expect(serializeWorkflow(edited(unpressured), unpressured).nodes).toEqual([]);
 
@@ -422,7 +422,7 @@ describe("versioned export contract", () => {
   });
 
   it("gates Ready and Copy on the converted dispatch the export would emit", () => {
-    const unconfirmed = parseEnvironment({ grok_model_targets: { "ox-alpha": "anthropic/claude-opus-5-5", "gpt-6-sol": "gpt-6-sol" }, grok_model_providers: { "ox-alpha": "openrouter", "gpt-6-sol": "openai" }, harness: "grok", lanes: { grok: "available" }, models: { grok: ["grok-4.7", "ox-alpha"], grok_default: "grok-4.7" }, grok_worker: "/opt/orchestra/skills/coordinator/scripts/run-grok-worker.sh", credit_pressure: true });
+    const unconfirmed = parseEnvironment({ grok_model_targets: { "ox-alpha": "anthropic/claude-opus-5-6", "gpt-6-sol": "gpt-6-sol" }, grok_model_providers: { "ox-alpha": "openrouter", "gpt-6-sol": "openai" }, harness: "grok", lanes: { grok: "available" }, models: { grok: ["grok-4.7", "ox-alpha"], grok_default: "grok-4.7" }, grok_worker: "/opt/orchestra/skills/coordinator/scripts/run-grok-worker.sh", credit_pressure: true });
     const workflow = defaultWorkflow(unconfirmed);
     const main = workflow.nodes[0];
     workflow.nodes = [{ ...main, id: "custom", title: "Custom", model: "ox-alpha", disclosure: "Approved Grok CLI conversion" }, main];
@@ -453,10 +453,10 @@ describe("versioned export contract", () => {
   });
 
   it("labels custom Opus and Sol ids on the Grok CLI by their real provider, never xAI", () => {
-    const grokHost = (extra: Record<string, unknown> = {}) => parseEnvironment({ grok_model_targets: { "ox-alpha": "ox-alpha", "gpt-6-sol": "gpt-6-sol", "claude-opus-5-5": "claude-opus-5-5" }, grok_model_providers: { "ox-alpha": "openrouter", "gpt-6-sol": "openai", "claude-opus-5-5": "anthropic" },
+    const grokHost = (extra: Record<string, unknown> = {}) => parseEnvironment({ grok_model_targets: { "ox-alpha": "ox-alpha", "gpt-6-sol": "gpt-6-sol", "claude-opus-5-6": "claude-opus-5-6" }, grok_model_providers: { "ox-alpha": "openrouter", "gpt-6-sol": "openai", "claude-opus-5-6": "anthropic" },
       harness: "grok",
       lanes: { grok: "available" },
-      models: { grok: ["grok-4.7", "gpt-6-sol", "claude-opus-5-5"], grok_default: "grok-4.7" },
+      models: { grok: ["grok-4.7", "gpt-6-sol", "claude-opus-5-6"], grok_default: "grok-4.7" },
       grok_worker: "/opt/orchestra/skills/coordinator/scripts/run-grok-worker.sh",
       grok_auth: "grok.com",
       ...extra,
@@ -481,8 +481,8 @@ describe("versioned export contract", () => {
     expect(spec.nodes.filter((node) => node.id !== "coordinate")).toEqual([]);
     expect(toExportText(pinnedToGrok(noBaseUrl), noBaseUrl)).not.toContain("run-grok-worker.sh");
 
-    const configured = grokHost({ grok_model_providers: { "gpt-6-sol": "openai", "claude-opus-5-5": "anthropic" }, credit_pressure: true });
-    expect(serializeWorkflow(disclosed(configured), configured).nodes.filter((node) => node.id !== "coordinate").map((node) => [node.model, node.provider])).toEqual([["claude-opus-5-5", "anthropic"], ["gpt-6-sol", "openai"]]);
+    const configured = grokHost({ grok_model_providers: { "gpt-6-sol": "openai", "claude-opus-5-6": "anthropic" }, credit_pressure: true });
+    expect(serializeWorkflow(disclosed(configured), configured).nodes.filter((node) => node.id !== "coordinate").map((node) => [node.model, node.provider])).toEqual([["claude-opus-5-6", "anthropic"], ["gpt-6-sol", "openai"]]);
     expect(serializeWorkflow(disclosed(configured), configured).nodes.find((node) => node.id === "coordinate")).toMatchObject({ actor: "main-controller" });
   });
 
@@ -498,7 +498,7 @@ describe("versioned export contract", () => {
     expect(spec.nodes).toEqual([]);
     expect(spec.omissions).toContainEqual(expect.objectContaining({ id: "coordinate", omit: true }));
     expect(validateWorkflow(workflow, observed).map((issue) => issue.message)).toContain(
-      "Coordinate cannot stand for the main session: the host runs grok-4.6; GPT-5.5, GPT-5.6, Grok 4.6, and Fable ids other than claude-fable-5-2 are out of policy (plan on claude-fable-5-2, build on claude-opus-5-5, review on gpt-6.1-sol).",
+      "Coordinate cannot stand for the main session: the host runs grok-4.6; GPT-5.5, GPT-5.6, Grok 4.6, and Fable ids other than claude-fable-5-2 are out of policy (plan on claude-fable-5-2, build on claude-opus-5-6, review on gpt-6.1-sol).",
     );
   });
 
@@ -555,7 +555,7 @@ describe("versioned export contract", () => {
 
     const unpressured = grokHost();
     expect(messages(unpressured, "ox-alpha")).toEqual(expect.arrayContaining([
-      "Build uses Grok without usage-credit pressure; route it to claude-opus-5-5.",
+      "Build uses Grok without usage-credit pressure; route it to claude-opus-5-6.",
       "Build uses ox-alpha, an xAI alias for an unreported model; Grok is pinned to grok-4.7.",
     ]));
     expect(dispatchIssues(builder(unpressured, "ox-alpha"), unpressured)).toEqual([]);
@@ -564,7 +564,7 @@ describe("versioned export contract", () => {
     const oldTarget = grokHost({ credit_pressure: true, grok_model_targets: { "ox-alpha": "grok-4.6", "or-grok": "x-ai/grok-4.6", "or-luna": "gpt-5.6-luna" } });
     expect(messages(oldTarget, "ox-alpha")).toContain("Build uses ox-alpha, an xAI alias for grok-4.6; Grok is pinned to grok-4.7.");
     expect(messages(oldTarget, "or-grok")).toContain("Build uses or-grok, an xAI alias for x-ai/grok-4.6; Grok is pinned to grok-4.7.");
-    expect(messages(oldTarget, "or-luna")).toContain("Build uses or-luna, an alias for gpt-5.6-luna; GPT-5.5, GPT-5.6, Grok 4.6, and Fable ids other than claude-fable-5-2 are out of policy (plan on claude-fable-5-2, build on claude-opus-5-5, review on gpt-6.1-sol).");
+    expect(messages(oldTarget, "or-luna")).toContain("Build uses or-luna, an alias for gpt-5.6-luna; GPT-5.5, GPT-5.6, Grok 4.6, and Fable ids other than claude-fable-5-2 are out of policy (plan on claude-fable-5-2, build on claude-opus-5-6, review on gpt-6.1-sol).");
     expect(serializeWorkflow(builder(oldTarget, "ox-alpha"), oldTarget).nodes).toEqual([]);
 
     const pinned = grokHost({ credit_pressure: true, grok_model_targets: { "ox-alpha": "grok-4.7" } });
@@ -577,7 +577,7 @@ describe("versioned export contract", () => {
     const main = defaultWorkflow(observed).nodes[0];
     expect(main).toMatchObject({ model: "", provider: "native" });
     expect(validateWorkflow({ title: "t", nodes: [main], edges: [] }, observed).map((issue) => issue.message)).toContain(
-      "Coordinate cannot stand for the main session: the host runs grok-4.6 (via ox-alpha); GPT-5.5, GPT-5.6, Grok 4.6, and Fable ids other than claude-fable-5-2 are out of policy (plan on claude-fable-5-2, build on claude-opus-5-5, review on gpt-6.1-sol).",
+      "Coordinate cannot stand for the main session: the host runs grok-4.6 (via ox-alpha); GPT-5.5, GPT-5.6, Grok 4.6, and Fable ids other than claude-fable-5-2 are out of policy (plan on claude-fable-5-2, build on claude-opus-5-6, review on gpt-6.1-sol).",
     );
   });
 
@@ -615,7 +615,7 @@ describe("versioned export contract", () => {
     expect(toExportText(builder(pinned, "grok"), pinned)).not.toContain("opencode run");
 
     const unpressured = host({ grok_model_providers: { "xai/ox-alpha": "xai" }, grok_model_targets: { "xai/ox-alpha": "grok-4.7" } });
-    expect(validateWorkflow(builder(unpressured, "grok"), unpressured).map((issue) => issue.message)).toContain("Build uses Grok without usage-credit pressure; route it to claude-opus-5-5.");
+    expect(validateWorkflow(builder(unpressured, "grok"), unpressured).map((issue) => issue.message)).toContain("Build uses Grok without usage-credit pressure; route it to claude-opus-5-6.");
   });
 
   it("refuses a listed custom Grok id whose entry names a base_url but no model", () => {
@@ -642,7 +642,7 @@ describe("versioned export contract", () => {
     const host = (targets: Record<string, string>, providers: Record<string, string>, extra: Record<string, unknown> = {}) => parseEnvironment({
       harness: "grok",
       lanes: { grok: "available", codex: "available", claude: "available" },
-      models: { grok: ["grok-4.7", "gpt-6-sol"], grok_default: "grok-4.7", codex: ["gpt-6-sol"], claude: ["claude-opus-5-5"] },
+      models: { grok: ["grok-4.7", "gpt-6-sol"], grok_default: "grok-4.7", codex: ["gpt-6-sol"], claude: ["claude-opus-5-6"] },
       grok_worker: "/opt/orchestra/skills/coordinator/scripts/run-grok-worker.sh",
       grok_auth: "grok.com",
       grok_model_targets: targets,
@@ -657,7 +657,7 @@ describe("versioned export contract", () => {
     };
 
     const muse = host({ "gpt-6-sol": "openrouter/muse-spark-1.3" }, { "gpt-6-sol": "openrouter" }, { credit_pressure: true });
-    expect(defaultWorkflow(muse).nodes.slice(1).map((node) => [node.id, node.lane, node.model])).toEqual([["build", "claude", "claude-opus-5-5"], ["review", "codex", "gpt-6-sol"]]);
+    expect(defaultWorkflow(muse).nodes.slice(1).map((node) => [node.id, node.lane, node.model])).toEqual([["build", "claude", "claude-opus-5-6"], ["review", "codex", "gpt-6-sol"]]);
     const museMessages = validateWorkflow(onGrok(muse), muse).map((issue) => issue.message);
     expect(museMessages).toEqual(expect.arrayContaining([
       "Review uses gpt-6-sol, but its Grok CLI entry runs openrouter/muse-spark-1.3, not gpt-6-sol.",
@@ -779,7 +779,7 @@ describe("versioned export contract", () => {
 
     const unpressured = observed("grok-4.7");
     expect(validateWorkflow(unpressured.workflow, unpressured.environment).map((issue) => issue.message)).toEqual([
-      "Coordinate uses Grok without usage-credit pressure; route it to claude-opus-5-5.",
+      "Coordinate uses Grok without usage-credit pressure; route it to claude-opus-5-6.",
     ]);
     expect(serializeWorkflow(unpressured.workflow, unpressured.environment).nodes).toEqual([]);
 
@@ -787,7 +787,7 @@ describe("versioned export contract", () => {
       [observed("ox-legacy", { credit_pressure: true, grok_model_providers: { "ox-legacy": "xai" }, grok_model_targets: { "ox-legacy": "grok-4.6" } }), "grok-4.6 (via ox-legacy)"]] as const) {
       expect(legacy.workflow.nodes[0].model).toBe("");
       expect(validateWorkflow(legacy.workflow, legacy.environment).map((issue) => issue.message)).toContain(
-        `Coordinate cannot stand for the main session: the host runs ${shown}; GPT-5.5, GPT-5.6, Grok 4.6, and Fable ids other than claude-fable-5-2 are out of policy (plan on claude-fable-5-2, build on claude-opus-5-5, review on gpt-6.1-sol).`,
+        `Coordinate cannot stand for the main session: the host runs ${shown}; GPT-5.5, GPT-5.6, Grok 4.6, and Fable ids other than claude-fable-5-2 are out of policy (plan on claude-fable-5-2, build on claude-opus-5-6, review on gpt-6.1-sol).`,
       );
       expect(serializeWorkflow(legacy.workflow, legacy.environment).nodes).toEqual([]);
     }
@@ -814,7 +814,7 @@ describe("versioned export contract", () => {
 
     expect(workflow.nodes[0]).toMatchObject({ model: "", provider: "native" });
     expect(validateWorkflow(workflow, observed).map((issue) => issue.message)).toContain(
-      "Coordinate cannot stand for the main session: the host runs gpt-5.6-luna (via ox-luna); GPT-5.5, GPT-5.6, Grok 4.6, and Fable ids other than claude-fable-5-2 are out of policy (plan on claude-fable-5-2, build on claude-opus-5-5, review on gpt-6.1-sol).",
+      "Coordinate cannot stand for the main session: the host runs gpt-5.6-luna (via ox-luna); GPT-5.5, GPT-5.6, Grok 4.6, and Fable ids other than claude-fable-5-2 are out of policy (plan on claude-fable-5-2, build on claude-opus-5-6, review on gpt-6.1-sol).",
     );
     expect(serializeWorkflow(workflow, observed).nodes).toEqual([]);
   });
@@ -850,7 +850,7 @@ describe("versioned export contract", () => {
   });
 
   it("converts a detected native non-4.7 Grok model to an explicit shell-out", () => {
-    const grok = parseEnvironment({ grok_model_targets: { "ox-alpha": "anthropic/claude-opus-5-5", "gpt-6-sol": "gpt-6-sol" }, grok_model_providers: { "ox-alpha": "openrouter", "gpt-6-sol": "openai" }, harness: "grok", lanes: { grok: "available" }, models: { grok: ["grok-4.7", "ox-alpha"] }, grok_worker: "/opt/orchestra/skills/coordinator/scripts/run-grok-worker.sh", grok_auth: "grok.com" });
+    const grok = parseEnvironment({ grok_model_targets: { "ox-alpha": "anthropic/claude-opus-5-6", "gpt-6-sol": "gpt-6-sol" }, grok_model_providers: { "ox-alpha": "openrouter", "gpt-6-sol": "openai" }, harness: "grok", lanes: { grok: "available" }, models: { grok: ["grok-4.7", "ox-alpha"] }, grok_worker: "/opt/orchestra/skills/coordinator/scripts/run-grok-worker.sh", grok_auth: "grok.com" });
     const workflow = defaultWorkflow(grok);
     workflow.nodes[0] = { ...workflow.nodes[0], model: "ox-alpha", disclosure: "Approved Grok CLI conversion" };
 

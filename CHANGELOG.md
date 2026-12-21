@@ -8,6 +8,26 @@ manifests share the same release version.
 
 No unreleased changes.
 
+## [1.1.183] - 2026-12-21
+
+Core 1.1.183, orchestra 0.1.39, creative 0.1.18. Claude Opus 5.6 and Claude
+Sonnet 5.6 replace Opus 5.5 and Sonnet 5.5 everywhere a model is chosen.
+Haiku 5.5 is still the current Haiku and stays.
+
+### Changed
+
+- `scripts/check-model-drift.py` approves `claude-opus-5-6` and
+  `claude-sonnet-5-6` in place of the 5.5 ids, and every line it reported now
+  names the 5.6 id: the Coordinator tier map, the default `models.worker` in
+  `settings.json`, `detect-harness.sh`, `workflow-schema.ts`, the advisor,
+  software-factory, wave-coordinator and visual-coordinator skills, the agent
+  roster, the benchmark scripts and the promo-video gate logger.
+- Opus 5.6 takes the same thinking and tool-choice settings as Opus 5.5.
+  Sonnet 5.6 refuses `between_tools` and disabled thinking and defaults to
+  `medium` effort; nothing here sends either, and the Sonnet tier already
+  names its effort.
+- `agent-builder` 1.7.22 and its Codex adapter are regenerated.
+
 ## [1.1.182] - 2026-12-03
 
 Core 1.1.182, brand-rep 0.1.12. bopen.ai accepts up to 20 images per item,

@@ -1,6 +1,6 @@
 ---
 name: advisor
-version: 0.0.14
+version: 0.0.15
 description: >-
   Get an independent read-only second opinion at a commitment boundary, before substantive work
   on a hard task, when stuck or changing approach, or at a final review gate. Use for "consult
@@ -19,7 +19,7 @@ workflow when a task needs all three.
 The default advisor is Claude Fable 5.2 (`claude-fable-5-2`) at `high` effort.
 Use Claude's native advisor or the clean Claude CLI channel according to the
 current host. Honor an explicit model or channel preference within policy:
-`claude-opus-5-5` is the approved cheaper Claude alternative, and Fable 5.1 or
+`claude-opus-5-6` is the approved cheaper Claude alternative, and Fable 5.1 or
 earlier is out of policy even on request. See [channels/README.md](references/channels/README.md) for channel
 selection and preflight.
 
@@ -79,7 +79,7 @@ tests, and every git operation.
 ## Stop conditions
 
 - `claude-fable-5-2` is unavailable or rejected on the selected channel: run
-  the consult on `claude-opus-5-5`, the approved alternative, and name the
+  the consult on `claude-opus-5-6`, the approved alternative, and name the
   downgrade in the report.
 - Authentication, the read-only boundary, or both approved models cannot be
   verified: report that and offer setup.

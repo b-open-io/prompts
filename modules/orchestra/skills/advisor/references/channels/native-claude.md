@@ -11,12 +11,12 @@ Slash commands are user-only; do not try to run `/advisor` for the user.
 
 For repository inspection, use a read-only premium Claude subagent with only
 Read, Grep, and Glob. Pin `claude-fable-5-2` at `high` effort (or the
-explicitly chosen `claude-opus-5-5`) and require its first line to name
+explicitly chosen `claude-opus-5-6`) and require its first line to name
 the model it actually used. If the host's subagent tool accepts only aliases,
 use the [Claude CLI channel](claude-cli.md), which pins the full id. An
 unavailable pin can silently fall back to the session model; a reply that does
 not name the pinned model is not a consult. Re-run it pinned to
-`claude-opus-5-5` and report the downgrade, or report the channel unavailable.
+`claude-opus-5-6` and report the downgrade, or report the channel unavailable.
 
 Advisor usage is metered at the advisor model's rate. It never edits or runs
 shell commands.

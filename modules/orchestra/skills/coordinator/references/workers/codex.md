@@ -8,8 +8,8 @@ Codex process when it is the chosen coding or isolated implementation lane.
 ## Choose the model
 
 - **Sol** (`gpt-6.1-sol`, reasoning `xhigh`) — independent code reviewer, never
-  at default effort. It is not the coding worker; Claude Opus 5.5
-  (`claude-opus-5-5`) is.
+  at default effort. It is not the coding worker; Claude Opus 5.6
+  (`claude-opus-5-6`) is.
 - **Astra** (`gpt-6-astra`, recommended `high`) — 3D / animation / gamification /
   creative implementation lane. Use `xhigh` or `max` only if the user asks or
   the first `high` run fails. Also an allowed code reviewer at `xhigh`.

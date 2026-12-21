@@ -37,7 +37,7 @@ usage() {
   exit 2
 }
 
-GATE="" HF="" LEDGER="" KEY="" BUDGET="" STREAM="" MODEL="claude-opus-5-5"
+GATE="" HF="" LEDGER="" KEY="" BUDGET="" STREAM="" MODEL="claude-opus-5-6"
 while [[ $# -gt 0 ]]; do
   [[ $# -ge 2 ]] || usage
   case "$1" in

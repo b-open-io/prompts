@@ -5,7 +5,7 @@ Read this only when Grok Build is the current main session.
 ## Native agents
 
 A Grok main session stays the main seat, but that does not make Grok the worker
-default. Route implementation to `claude-opus-5-5` through the Claude Code CLI
+default. Route implementation to `claude-opus-5-6` through the Claude Code CLI
 and code review to `gpt-6.1-sol` at `xhigh` through
 `run-grok-worker.sh --model gpt-6.1-sol` or the Codex CLI. Dispatch
 native Grok roster agents or Grok workers only under explicit usage-credit

@@ -8,13 +8,13 @@ Full installed agent roster with `subagent_type` identifiers and the skills to m
 
 > **HARD RULE — dispatch models.** Roster `Model` values below are native
 > persona tiers, not coding-worker defaults. Plan and advise on
-> `claude-fable-5-2` at `high`; implement on `claude-opus-5-5` at `high`; step
-> down to `claude-sonnet-5-5` (`medium`) or `claude-haiku-5-5` (`low`) only for
+> `claude-fable-5-2` at `high`; implement on `claude-opus-5-6` at `high`; step
+> down to `claude-sonnet-5-6` (`medium`) or `claude-haiku-5-5` (`low`) only for
 > units that fit those tiers; run code review on `gpt-6.1-sol` (or
 > `gpt-6-astra`; `gpt-6-sol` only where 6.1 is not listed) at `xhigh`, not at
 > default reasoning. Grok is a
 > usage-credit-pressure fallback only, pinned to `grok-4.7`. CloudAgent is only
-> one coding lane: if its catalog omits Claude Opus 5.5, run `claude-opus-5-5`
+> one coding lane: if its catalog omits Claude Opus 5.6, run `claude-opus-5-6`
 > through the Claude Code CLI on an agent computer or Luke's Claude Code
 > desktop harness. Do not treat that gap as unavailability or substitute Sol,
 > GPT-5.6, or Grok as the coding worker. Out of policy even by explicit choice:

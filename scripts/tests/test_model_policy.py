@@ -34,7 +34,7 @@ class ModelPolicyTests(unittest.TestCase):
 
     def test_fable_5_2_is_in_policy(self) -> None:
         for model in ("claude-fable-5-2", "anthropic/claude-fable-5-2", "openrouter/anthropic/claude-fable-5-2",
-                      "CLAUDE-FABLE-5-2", "fablehouse/claude-opus-5-5"):
+                      "CLAUDE-FABLE-5-2", "fablehouse/claude-opus-5-6"):
             with self.subTest(model=model):
                 self.assertIsNone(off_policy(model))
 
@@ -53,7 +53,7 @@ class ModelPolicyTests(unittest.TestCase):
                 self.assertIn(family, off_policy(model) or "")
 
     def test_neighbouring_versions_stay_in_policy(self) -> None:
-        for model in ("gpt-5.55", "gpt-6.1-sol", "openai/gpt-6-sol", "grok-4.7", "grok-4.65", "claude-opus-5-5"):
+        for model in ("gpt-5.55", "gpt-6.1-sol", "openai/gpt-6-sol", "grok-4.7", "grok-4.65", "claude-opus-5-6"):
             with self.subTest(model=model):
                 self.assertIsNone(off_policy(model))
 
@@ -69,7 +69,7 @@ class ModelPolicyTests(unittest.TestCase):
 
     def test_normalization_failure_fails_closed(self) -> None:
         result = subprocess.run(
-            ["bash", "-c", 'source "$1"; tr() { return 1; }; bopen_off_policy "$2"', "policy", str(POLICY), "claude-opus-5-5"],
+            ["bash", "-c", 'source "$1"; tr() { return 1; }; bopen_off_policy "$2"', "policy", str(POLICY), "claude-opus-5-6"],
             capture_output=True, text=True, check=False,
         )
         self.assertEqual(result.returncode, 0, result.stderr)

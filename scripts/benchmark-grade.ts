@@ -43,7 +43,7 @@ export const DEFAULT_JUDGE_MODEL = "claude-haiku-5-5";
 
 /**
  * Messages API body for the schema-locked judge. Current Claude models reject sampling
- * parameters (Fable 5.2 and Opus 5.5 return a 400 for any value; Haiku 5.5 and Sonnet 5.5 for a
+ * parameters (Fable 5.2 and Opus 5.6 return a 400 for any value; Haiku 5.5 and Sonnet 5.6 for a
  * non-default one), and Fable also rejects thinking budgets, disabled thinking, and forced
  * tool_choice, so the body sends none of them. The JSON schema already constrains the output.
  */

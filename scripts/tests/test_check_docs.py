@@ -773,7 +773,7 @@ class ModelDefaultTests(unittest.TestCase):
     def test_root_model_defaults_match_dispatch_policy(self) -> None:
         data = json.loads((self.ROOT / "settings.json").read_text(encoding="utf-8"))
         settings = {entry["key"]: entry["default"] for entry in data["settings"]}
-        self.assertEqual(settings["BOPEN_WORKER_MODEL"], "claude-opus-5-5")
+        self.assertEqual(settings["BOPEN_WORKER_MODEL"], "claude-opus-5-6")
         self.assertEqual(settings["BOPEN_ADVISOR_MODEL"], "claude-fable-5-2")
 
     def test_advisor_default_matches_settings_in_dispatch_guides(self) -> None:
