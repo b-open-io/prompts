@@ -114,8 +114,8 @@ export const CLAUDE_EFFORTS = ["low", "medium", "high", "xhigh", "max"] as const
 export type ClaudeEffort = (typeof CLAUDE_EFFORTS)[number];
 
 /**
- * Effort for a benchmark dispatch when none is given, from the tier map: Haiku 5.5 low, Sonnet 5.5
- * medium, everything else (Opus 5.5, Fable 5.2) high. `claude -p` without `--effort` runs at the
+ * Effort for a benchmark dispatch when none is given, from the tier map: Haiku 5.5 low, Sonnet 5.6
+ * medium, everything else (Opus 5.6, Fable 5.2) high. `claude -p` without `--effort` runs at the
  * CLI's default, so every dispatch passes one explicitly.
  */
 export function defaultEffortFor(model: string): ClaudeEffort {

@@ -17,7 +17,7 @@
  *   bun run scripts/benchmark.tsx --skill geo-optimizer
  *   bun run scripts/benchmark.tsx --skill collections --skill-root /path/to/1sat-sdk
  *   bun run scripts/benchmark.tsx --model "$BENCHMARK_MODEL_ID"
- *   bun run scripts/benchmark.tsx --model claude-opus-5-5 --effort high
+ *   bun run scripts/benchmark.tsx --model claude-opus-5-6 --effort high
  *   bun run scripts/benchmark.tsx --concurrency 4
  */
 

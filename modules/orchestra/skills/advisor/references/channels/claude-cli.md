@@ -11,7 +11,7 @@ PROMPT_FILE="/absolute/path/to/prepared-advisor-consult.md"
 COMM_FILE="${HOME}/.claude/communication.md"
 
 case "$ADVISOR_MODEL" in
-  claude-fable-5-2|claude-opus-5-5) ;;
+  claude-fable-5-2|claude-opus-5-6) ;;
   *) echo "advisor: $ADVISOR_MODEL is not an approved Claude advisor model" >&2; exit 2 ;;
 esac
 test -f "$COMM_FILE" || exit 1
@@ -28,7 +28,7 @@ env -u ANTHROPIC_API_KEY claude \
 ```
 
 `BOPEN_ADVISOR_MODEL` is checked against an allowlist before it reaches
-`--model`: only `claude-fable-5-2` (the default) and `claude-opus-5-5` (the
+`--model`: only `claude-fable-5-2` (the default) and `claude-opus-5-6` (the
 cheaper alternative) are approved. Any other value (an older Fable ID, an alias
 such as `opus` or `fable`, another Claude ID, or a typo) stops the consult with
 exit 2 instead of reaching the CLI. Add an ID to the `case` only after it is

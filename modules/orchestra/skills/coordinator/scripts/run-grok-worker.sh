@@ -66,7 +66,7 @@ if why=$(bopen_off_policy "$model_policy"); then
 fi
 case "$model_policy" in
   grok-4.7|*/grok-4.7)
-    ((credit_pressure)) || { echo "$model is a usage-credit-pressure fallback; pass --credit-pressure or route the work to claude-opus-5-5" >&2; exit 2; } ;;
+    ((credit_pressure)) || { echo "$model is a usage-credit-pressure fallback; pass --credit-pressure or route the work to claude-opus-5-6" >&2; exit 2; } ;;
   grok-*|*/grok-*) echo "model $model is not allowed; Grok workers are pinned to grok-4.7" >&2; exit 2 ;;
 esac
 # A custom id is judged by its config.toml entry too (parsed as real TOML, so either quote style):
@@ -140,7 +140,7 @@ if [[ "$alias_status" == 0 ]]; then
   if [[ "$alias_host" == "x.ai" || "$alias_host" == *.x.ai || "$alias_effective" == grok-* || "$alias_effective" == */grok-* || "$model_policy" =~ (^|/)x-?ai/ || "$alias_effective" =~ (^|/)x-?ai/ ]]; then
     case "$alias_effective" in
       grok-4.7|*/grok-4.7)
-        ((credit_pressure)) || { echo "$model is an xAI alias for grok-4.7, a usage-credit-pressure fallback; pass --credit-pressure or route the work to claude-opus-5-5" >&2; exit 2; } ;;
+        ((credit_pressure)) || { echo "$model is an xAI alias for grok-4.7, a usage-credit-pressure fallback; pass --credit-pressure or route the work to claude-opus-5-6" >&2; exit 2; } ;;
       *) echo "model $model is an xAI alias for ${alias_target:-an unreported model}; Grok workers are pinned to grok-4.7" >&2; exit 2 ;;
     esac
   fi

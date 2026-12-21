@@ -126,8 +126,8 @@ describe("Claude invocation", () => {
 
   test("defaults effort from the tier map", () => {
     expect(defaultEffortFor("claude-haiku-5-5")).toBe("low");
-    expect(defaultEffortFor("claude-sonnet-5-5")).toBe("medium");
-    expect(defaultEffortFor("claude-opus-5-5")).toBe("high");
+    expect(defaultEffortFor("claude-sonnet-5-6")).toBe("medium");
+    expect(defaultEffortFor("claude-opus-5-6")).toBe("high");
     expect(defaultEffortFor("claude-fable-5-2")).toBe("high");
     expect(defaultEffortFor("haiku")).toBe("low");
   });

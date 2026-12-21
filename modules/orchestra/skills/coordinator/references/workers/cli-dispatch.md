@@ -7,10 +7,10 @@ plugin's resumable job interface when it is installed and suitable.
 ## Claude workers
 
 On a Claude Code host, dispatch the worker as a native subagent with
-`model: claude-opus-5-5`. From any other host, or when CloudAgent's catalog
+`model: claude-opus-5-6`. From any other host, or when CloudAgent's catalog
 omits the model, run the Claude Code CLI:
 
-    cd <repo> && claude -p --model claude-opus-5-5 --effort high \
+    cd <repo> && claude -p --model claude-opus-5-6 --effort high \
       --permission-mode acceptEdits --output-format stream-json --verbose \
       "<imperative; details in SPEC file>" \
       > /tmp/dispatch-<id>.log 2>&1 &
@@ -24,8 +24,8 @@ it runs at the CLI default. Pin the tier the main chose for the unit:
 | Tier | `--model` | `--effort` |
 |---|---|---|
 | Plan or advise (read-only) | `claude-fable-5-2` | `high` |
-| Implement (default) | `claude-opus-5-5` | `high` |
-| Well-scoped unit | `claude-sonnet-5-5` | `medium` |
+| Implement (default) | `claude-opus-5-6` | `high` |
+| Well-scoped unit | `claude-sonnet-5-6` | `medium` |
 | Light unit | `claude-haiku-5-5` | `low` |
 
 The command above is the write template for the three implementation rows. A

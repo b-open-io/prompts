@@ -1,6 +1,6 @@
 ---
 name: coordinator
-version: 0.0.26
+version: 0.0.27
 description: Route bounded implementation from a capable main session to coding workers while keeping planning, review, verification, and git in the main seat. Use for worker dispatch, model arbitrage, parallel implementation, Fable, Opus, Sonnet, Haiku, Sol, Astra, Muse, Grok, OpenCode, or native workflows.
 ---
 
@@ -69,12 +69,12 @@ API or file-ownership boundaries, not into tiny tasks merely to create a graph.
 | Tier | Model id | Effort | Use |
 |---|---|---|---|
 | Plan and advise | `claude-fable-5-2` | `high` | Plans, architecture, specs, read-only advice |
-| Implement | `claude-opus-5-5` | `high` | Default coding worker |
-| Well-scoped work | `claude-sonnet-5-5` | `medium` | Units whose spec names the files, the change and the check |
+| Implement | `claude-opus-5-6` | `high` | Default coding worker |
+| Well-scoped work | `claude-sonnet-5-6` | `medium` | Units whose spec names the files, the change and the check |
 | Light work | `claude-haiku-5-5` | `low` | Tasks that need almost no reasoning: lookups, classification, renames, formatting, worker-controller relays |
 | Independent review | `gpt-6.1-sol` | `xhigh` | Read-only code-review verdict |
 
-Default implementation to `claude-opus-5-5`. Step down to Sonnet 5.5 or Haiku
+Default implementation to `claude-opus-5-6`. Step down to Sonnet 5.6 or Haiku
 5.5 only when the unit fits that row; when unsure, use Opus. A step-down is a
 choice the main makes per unit and names in the final report. It is not a
 fallback for an unavailable lane.
@@ -132,9 +132,9 @@ pressure. Do not infer or replace the user's current main model. If the
 required default is unavailable, report that boundary instead of silently
 substituting a superseded model.
 
-CloudAgent is only one coding lane. Its catalog omitting `claude-opus-5-5` does
+CloudAgent is only one coding lane. Its catalog omitting `claude-opus-5-6` does
 not make the model unavailable: use the Claude Code CLI lane
-(`claude -p --model claude-opus-5-5 --effort high`) on an agent computer or
+(`claude -p --model claude-opus-5-6 --effort high`) on an agent computer or
 Luke's Claude Code desktop harness instead. Do not fall back to a review model,
 a `gpt-5.6` model, or Grok solely because CloudAgent lacks the model.
 

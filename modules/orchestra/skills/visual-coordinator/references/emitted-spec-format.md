@@ -29,7 +29,7 @@ cleanup policy (after-approved-merge)
 
 ## Nodes
 - **Work** — SHELL-OUT to claude
-  controller: grok · provider/model: anthropic/claude-opus-5-5 · effort: high
+  controller: grok · provider/model: anthropic/claude-opus-5-6 · effort: high
   disclosure: approved · context: brief, owned paths, test contract
   command: claude --print ...
 - **Review** — SHELL-OUT to codex (read-only)
@@ -61,7 +61,7 @@ cleanup policy (after-approved-merge)
       "kind": "process",
       "label": "Work",
       "lane": "claude",
-      "model": "claude-opus-5-5",
+      "model": "claude-opus-5-6",
       "effort": "high",
       "actor": "maker",
       "execution": "external-provider",
@@ -169,7 +169,7 @@ DAG, pipeline, or workflow-engine construct for OpenCode.
 **Grok**: emit a Rhai workflow. Follow the bundled `/create-workflow`
 skill. Native `agent().model` is pinned to `grok-4.7` and allowed for worker
 nodes only under usage-credit pressure; Grok 4.6 is forbidden. Worker nodes
-default to `claude-opus-5-5` shell-outs and review nodes to `gpt-6.1-sol`
+default to `claude-opus-5-6` shell-outs and review nodes to `gpt-6.1-sol`
 shell-outs at `xhigh`.
 A non-Grok lane is a
 Grok-CLI or Claude-CLI shell-out. `parallel(jobs)` is the barrier.
@@ -220,7 +220,7 @@ same model policy as a dispatch. A main whose model is out of policy (the
 `gpt-5.5` and `gpt-5.6` families, `grok-4.6` in any form, any Fable id other
 than `claude-fable-5-2`, or an alias that resolves to one) leaves the Coordinate
 card empty with an issue naming the resolved model the host runs. Any other
-main must run `claude-fable-5-2`, `claude-opus-5-5`, or Sol (`gpt-6.1-sol` or
+main must run `claude-fable-5-2`, `claude-opus-5-6`, or Sol (`gpt-6.1-sol` or
 the legacy `gpt-6-sol`) from its own provider (Claude's `inherit` aside), or
 `grok-4.7` from xAI or OpenRouter under credit pressure; there is no
 legacy Grok exemption. Cards and model pickers show the resolved model, with
@@ -241,21 +241,21 @@ custom id, to `grok-4.7` served by xAI or OpenRouter. A Grok CLI id counts as
 Sol only when its entry resolves to `gpt-6.1-sol` (or the legacy `gpt-6-sol`)
 behind OpenAI (or `openai/<id>` behind OpenRouter). It counts as a Claude tier
 only when it resolves to that tier's id (`claude-fable-5-2`,
-`claude-opus-5-5`, `claude-sonnet-5-5`, or `claude-haiku-5-5`) behind
+`claude-opus-5-6`, `claude-sonnet-5-6`, or `claude-haiku-5-5`) behind
 Anthropic (or `anthropic/<id>` behind OpenRouter); anything else is not
 staffed as that model. An alias named for any pinned id that targets another
 model (`gpt-6-sol` aimed at `gpt-6.1-sol`, or `claude-fable-5-2` aimed at
 Opus) is flagged as a substitution. Claude and Codex lanes accept only the
 bare ids, and OpenCode only `openai/gpt-6.1-sol`, `openai/gpt-6-sol`,
-`anthropic/claude-fable-5-2`, `anthropic/claude-opus-5-5`,
-`anthropic/claude-sonnet-5-5`, `anthropic/claude-haiku-5-5`, or those behind
+`anthropic/claude-fable-5-2`, `anthropic/claude-opus-5-6`,
+`anthropic/claude-sonnet-5-6`, `anthropic/claude-haiku-5-5`, or those behind
 `openrouter/`, so `x/gpt-6.1-sol` is not Sol on any lane. An OpenCode
 `provider.<id>.models.<key>.id` that differs from its key changes the API id
 OpenCode sends; the detector reports it in `opencode_model_ids`, and the canvas
 and the review wrapper refuse that model. Every
 coordinator other than the observed main session is a dispatch and runs
-`claude-fable-5-2` or `claude-opus-5-5`. Builders run `claude-opus-5-5`, or
-`claude-sonnet-5-5` / `claude-haiku-5-5` by explicit step-down; a Fable
+`claude-fable-5-2` or `claude-opus-5-6`. Builders run `claude-opus-5-6`, or
+`claude-sonnet-5-6` / `claude-haiku-5-5` by explicit step-down; a Fable
 builder is rejected. The canvas's
 Ready/Copy gate uses the same per-node dispatch plan as the serializer, so it
 never reports Ready while the export would drop a node.

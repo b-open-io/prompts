@@ -26,10 +26,10 @@ BSD_REALPATH = """#!/usr/bin/env bash
 [[ " $* " == *" -m "* ]] && { echo "realpath: illegal option -- m" >&2; exit 1; }
 exec /usr/bin/realpath "$@"
 """
-INIT = {"type": "system", "subtype": "init", "model": "claude-opus-5-5", "mcp_servers": [], "skills": []}
+INIT = {"type": "system", "subtype": "init", "model": "claude-opus-5-6", "mcp_servers": [], "skills": []}
 
 
-def tool(command: str, model: str = "claude-opus-5-5") -> dict:
+def tool(command: str, model: str = "claude-opus-5-6") -> dict:
     return {"type": "assistant", "message": {"model": model, "content": [
         {"type": "tool_use", "name": "Bash", "input": {"command": command}}]}}
 

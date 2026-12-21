@@ -21,7 +21,7 @@ Core currently declares these model defaults:
 
 | Environment key | Session context | Default |
 |---|---|---|
-| `BOPEN_WORKER_MODEL` | `models.worker` | `claude-opus-5-5` |
+| `BOPEN_WORKER_MODEL` | `models.worker` | `claude-opus-5-6` |
 | `BOPEN_ADVISOR_MODEL` | `models.advisor` | `claude-fable-5-2` |
 
 Code review uses `gpt-6.1-sol` at `xhigh` reasoning, never the default effort;

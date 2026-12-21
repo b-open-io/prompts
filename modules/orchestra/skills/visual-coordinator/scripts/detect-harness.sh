@@ -149,11 +149,11 @@ rank_opencode_models() {
 import re, sys
 default = sys.argv[1]
 preferred = {
-    "claude-opus-5-5": 1,
+    "claude-opus-5-6": 1,
     "claude-fable-5-2": 1,
     "gpt-6.1-sol": 1,
     "gpt-6-sol": 1,
-    "claude-sonnet-5-5": 2,
+    "claude-sonnet-5-6": 2,
     "claude-haiku-5-5": 2,
     "muse-spark-1.3-contributor-free": 2,
     "grok-4.7": 3,
@@ -546,7 +546,7 @@ fi
 unset _ro
 
 # The Claude list is the CLI's static alias set, not an account check: the claude CLI has no
-# offline way to prove the signed-in account can run claude-opus-5-5, and a probe call would
+# offline way to prove the signed-in account can run claude-opus-5-6, and a probe call would
 # spend a network request on every detect. lane_access marks it unverified; a failed Opus
 # dispatch is the evidence, reported as an unavailable lane. The graph treats a lane missing
 # from lane_access as unverified, so every lane is reported: Codex is verified only by
@@ -587,7 +587,7 @@ cat <<JSON
     "opencode": "$opencode_bin"
   },
   "models": {
-    "claude": ["claude-opus-5-5", "claude-fable-5-2", "claude-sonnet-5-5", "claude-haiku-5-5", "opus", "sonnet", "haiku", "inherit"],
+    "claude": ["claude-opus-5-6", "claude-fable-5-2", "claude-sonnet-5-6", "claude-haiku-5-5", "opus", "sonnet", "haiku", "inherit"],
     "claude_effort": ["low", "medium", "high", "xhigh", "max"],
     "grok": [${grok_models_json}],
     "grok_effort": ["none", "minimal", "low", "medium", "high", "xhigh"],

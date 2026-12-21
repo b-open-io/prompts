@@ -26,8 +26,8 @@ def tokens(text: str) -> list[str]:
 class FindHitsTests(unittest.TestCase):
     def test_current_and_unrelated_ids_pass(self):
         for text in (
-            "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5",
-            "gateway(\"anthropic/claude-haiku-5.5\")", "use `claude-opus-5-5`.", "Haiku 5.5 and Fable 5.2",
+            "claude-fable-5-2", "claude-opus-5-6", "claude-sonnet-5-6", "claude-haiku-5-5",
+            "gateway(\"anthropic/claude-haiku-5.5\")", "use `claude-opus-5-6`.", "Haiku 5.5 and Fable 5.2",
             "gpt-6.1-sol", "GPT-6.1 Sol", "gpt-6-astra", "grok-4.7", "grok-4.20-reasoning", "Grok 1.0.13",
             "grok-worker.sh", "grok-imagine-image-2.0", "Pin grok-4.7.", "Use gpt-image-2.6.", "gpt-image-2.6-flare", "gpt-image-2.6-sunburst",
             "gemini-3-pro-image", "claude-code@2.1.251", "model: haiku",
@@ -76,13 +76,13 @@ class RepositoryTests(unittest.TestCase):
     def test_history_paths_and_symlinks_are_skipped(self):
         self.write("CHANGELOG.md", "moved off claude-haiku-4-5\n")
         self.write("pkg/tests/fixture.json", "\"gpt-5.5\"\n")
-        self.write("agent.md", "uses claude-opus-5-5\n")
+        self.write("agent.md", "uses claude-opus-5-6\n")
         os.symlink("CHANGELOG.md", self.root / "AGENTS.md")
         subprocess.run(["git", "add", "-A"], cwd=self.root, check=True)
         self.assertEqual(DRIFT.scan(self.root), {})
 
     def test_missing_baseline_fails(self):
-        self.write("agent.md", "uses claude-opus-5-5\n")
+        self.write("agent.md", "uses claude-opus-5-6\n")
         code, stderr = self.run_main()
         self.assertEqual(code, 2)
         self.assertIn("missing", stderr)

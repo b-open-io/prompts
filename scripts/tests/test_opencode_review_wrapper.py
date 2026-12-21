@@ -185,7 +185,7 @@ class FakeOpenCodeTests(unittest.TestCase):
 
     def test_only_an_approved_model_at_xhigh_reviews(self) -> None:
         # claude-fable-5-2 is in policy but plans and advises; it is not a reviewer.
-        for model in ("anthropic/claude-opus-5-5", "anthropic/claude-fable-5-2", "xai/grok-4.7", "openai/gpt-6-terra",
+        for model in ("anthropic/claude-opus-5-6", "anthropic/claude-fable-5-2", "xai/grok-4.7", "openai/gpt-6-terra",
                       "custom/gpt-6-sol", "openai/gpt-6x1-sol", "openai/gpt-6.1-terra", "custom/gpt-6.1-sol"):
             with self.subTest(model=model):
                 self.assert_refused(self.review(model), "not an approved review model")

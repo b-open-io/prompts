@@ -148,7 +148,7 @@ describe("judgeRequestBody", () => {
     expect(DEFAULT_JUDGE_MODEL).toBe("claude-haiku-5-5");
   });
 
-  for (const model of ["claude-fable-5-2", "claude-opus-5-5", "claude-haiku-5-5"]) {
+  for (const model of ["claude-fable-5-2", "claude-opus-5-6", "claude-haiku-5-5"]) {
     test(`sends no sampling, thinking, or forced tool params for ${model}`, () => {
       const body = judgeRequestBody("grade this", model) as Record<string, unknown>;
       expect(body.model).toBe(model);

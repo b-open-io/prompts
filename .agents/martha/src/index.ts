@@ -149,7 +149,7 @@ app.post("/api/chat", async (c) => {
 			tools: agentTools,
 		});
 		const result = streamText({
-			model: gateway("anthropic/claude-sonnet-5.5"),
+			model: gateway("anthropic/claude-sonnet-5.6"),
 			system: systemPrompt,
 			tools: agentTools,
 			messages: modelMessages,
